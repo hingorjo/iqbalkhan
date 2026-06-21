@@ -168,6 +168,8 @@
     .close { position: absolute; right: 20px; top: 16px; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: var(--tr); }
     .close:hover { color: var(--g2); }
     .modal-content h2 { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; }
+
+    /* FIX 1: Contact form — mailto approach, clean styling */
     #contactForm input, #contactForm textarea {
       width: 100%; padding: 12px 16px; margin: 7px 0;
       background: var(--bg2); border: 1.5px solid var(--border); border-radius: 10px;
@@ -182,6 +184,13 @@
       font-size: 0.9rem; font-weight: 700; transition: var(--tr);
     }
     #contactForm button:hover { opacity: 0.9; transform: translateY(-1px); }
+    .contact-alt-links { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .contact-alt-link {
+      flex: 1; min-width: 120px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      border: 1.5px solid var(--border); background: var(--bg2); color: var(--sub); transition: var(--tr);
+    }
+    .contact-alt-link:hover { background: var(--grad); color: white; border-color: transparent; }
 
     /* ── HERO ── */
     #hero {
@@ -440,16 +449,6 @@
     .li-4 .learning-icon { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .learning-name { font-size: 0.82rem; font-weight: 700; color: var(--text); }
 
-    /* ── BLOG ── */
-    #blog { background: var(--bg2); }
-    .coming-soon-container {
-      text-align: center; padding: 64px 24px; border-radius: 24px;
-      background: var(--card); border: 1.5px solid var(--border); box-shadow: var(--shadow2);
-    }
-    .coming-soon-icon { font-size: 3.5rem; margin-bottom: 16px; background: var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .coming-soon-container h3 { font-family:'Caveat',cursive; font-size:1.6rem; font-weight:700; color:var(--text); margin-bottom:12px; }
-    .coming-soon-container p { font-size:0.84rem; color:var(--sub); margin-bottom:6px; }
-
     /* ── QUALIFICATIONS ── */
     #qualifications { background: var(--bg); }
     .qualifications-container { max-width: 700px; margin: 0 auto; position: relative; }
@@ -540,13 +539,10 @@
     @keyframes blink { 50% { opacity: 0; } }
 
     /* ── RESPONSIVE ── */
-    /* ── TABLET LANDSCAPE (≤1024px) ── */
     @media (max-width: 1024px) {
       .skills-container { max-width: 100%; }
       .projects-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
     }
-
-    /* ── TABLET PORTRAIT (≤900px) ── */
     @media (max-width: 900px) {
       .about-container { grid-template-columns: 1fr; gap: 40px; }
       .about-img-wrap { max-width: 300px; margin: 0 auto; }
@@ -554,10 +550,7 @@
       .about-content h3 { text-align: center; }
       .about-content .btn { display: flex; justify-content: center; }
     }
-
-    /* ── TABLET / LARGE MOBILE (≤768px) ── */
     @media (max-width: 768px) {
-      /* Nav */
       .nav-links {
         position: fixed; top: 64px; left: -100%; width: 78%; height: calc(100vh - 64px);
         background: var(--card); flex-direction: column; align-items: flex-start;
@@ -568,100 +561,53 @@
       .nav-links li { width: 100%; }
       .nav-links a { width: 100%; padding: 12px 16px; border-radius: 10px; }
       .mobile-menu-btn { display: flex; }
-
-      /* Sections */
       section { padding: 64px 0; }
       .container { padding: 0 16px; }
-
-      /* Hero */
       .hero-buttons { flex-direction: column; align-items: center; gap: 10px; }
       .hero-buttons .btn { width: 100%; max-width: 280px; justify-content: center; }
-
-      /* Stats */
       .stats-container { grid-template-columns: 1fr 1fr; gap: 12px; }
-
-      /* Projects */
       .projects-grid, #github-projects-grid { grid-template-columns: 1fr; }
-
-      /* Uni Projects */
       .semester-header { flex-wrap: wrap; gap: 12px; }
       .project-links { flex-direction: column; }
       .project-link-btn { width: 100%; justify-content: center; }
       .project-tech-stack { gap: 6px; }
-
-      /* Experience */
       .experience-header { flex-direction: column; gap: 6px; }
       .experience-date { align-self: flex-start; }
-
-      /* Skills */
       .skills-container { flex-direction: column; align-items: center; gap: 16px; }
       .skill-category { min-width: 100%; max-width: 100%; }
-
-      /* Courses */
       .course-item { flex-direction: column; text-align: center; gap: 12px; }
       .course-item .btn { width: 100%; justify-content: center; }
-
-      /* Testimonials */
       .testimonials-container { grid-template-columns: 1fr; }
-
-      /* Contact */
       .contact-info { grid-template-columns: 1fr; }
       .contact-links { flex-wrap: wrap; justify-content: center; }
+      .contact-alt-links { flex-direction: column; }
     }
-
-    /* ── MOBILE (≤576px) ── */
     @media (max-width: 576px) {
-      /* Nav */
       .logo { font-size: 1.7rem; }
       .nav-container { padding: 0 16px; }
-
-      /* Hero */
       .hero-title { font-size: clamp(1.6rem, 6vw, 2.4rem); }
       .hero-subtitle { font-size: 1rem; }
       .hero-badge { font-size: 0.72rem; padding: 5px 14px; }
-
-      /* Section titles */
       h2.sec-title { font-size: 2rem; }
-
-      /* Stats */
       .stats-container { grid-template-columns: 1fr 1fr; gap: 10px; }
       .stat-item { padding: 24px 12px; }
       .stat-number { font-size: 2.2rem; }
-
-      /* About */
       .about-img-wrap { max-width: 260px; }
       .about-img-float { position: static; margin: 12px auto 0; display: inline-block; border-radius: 12px; }
-
-      /* Projects */
       .project-content { padding: 16px; }
       .project-img { height: 120px; font-size: 2.2rem; }
-
-      /* Uni projects */
       .uni-project-card { padding: 18px; }
       .semester-header { padding: 16px 18px; }
       .tech-tag { font-size: 0.7rem; padding: 4px 10px; }
-
-      /* Qualifications */
       .qualifications-container::before { left: 11px; }
       .qualification-item { padding-left: 36px; }
       .qualification-item::before { left: 0px; width: 18px; height: 18px; }
-
-      /* Skills */
       .skill-category { padding: 20px 16px; }
-
-      /* Learning */
       .learning-item { width: 110px; padding: 20px 14px; }
       .learning-icon { font-size: 1.8rem; }
-
-      /* Blog */
-      .coming-soon-container { padding: 44px 16px; }
-
-      /* Contact */
       .contact-item { padding: 20px 16px; }
       .social-link { width: 42px; height: 42px; }
     }
-
-    /* ── SMALL MOBILE (≤400px) ── */
     @media (max-width: 400px) {
       .hero-title { font-size: clamp(1.4rem, 5.5vw, 2rem); }
       .hero-badge { font-size: 0.68rem; }
@@ -701,7 +647,6 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#qualifications">Education</a></li>
-        <li><a href="#blog">Blog</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
@@ -714,21 +659,30 @@
   <!-- Back To Top -->
   <button id="backToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
 
-  <!-- Contact Modal -->
+  <!-- FIX 1: Contact Modal — mailto-based, no Formspree placeholder visible -->
   <div id="contactModal" class="modal">
     <div class="modal-overlay"></div>
     <div class="modal-content">
       <span class="close" id="closeModal">&times;</span>
       <h2>Contact Me</h2>
-      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="email" name="email" placeholder="Your Email" required>
-        <textarea name="message" placeholder="Your Message" required></textarea>
-        <button type="submit">Send Message</button>
-      </form>
-      <p style="text-align:center;margin-top:12px;font-size:0.74rem;color:var(--muted);">
-        Replace <code style="color:var(--g1);font-weight:700;">YOUR_FORM_ID</code> with your Formspree ID
+      <p style="font-size:0.82rem;color:var(--sub);margin-bottom:18px;line-height:1.6;">
+        Choose how you'd like to reach out — I typically respond within 24 hours.
       </p>
+      <div class="contact-alt-links">
+        <a href="mailto:hingorjoiqbal123@gmail.com?subject=Hello%20Iqbal&body=Hi%20Iqbal%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20wanted%20to%20get%20in%20touch.%0A%0A" class="contact-alt-link">
+          <i class="fas fa-envelope"></i> Email Me
+        </a>
+        <a href="https://www.linkedin.com/in/iqbal-hingorjo-aab10536a" target="_blank" class="contact-alt-link">
+          <i class="fab fa-linkedin-in"></i> LinkedIn
+        </a>
+        <a href="https://github.com/hingorjo" target="_blank" class="contact-alt-link">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+      <div style="margin-top:18px;padding:14px;background:var(--bg2);border-radius:10px;text-align:center;">
+        <p style="font-size:0.78rem;color:var(--sub);">📧 <strong style="color:var(--text);">hingorjoiqbal123@gmail.com</strong></p>
+        <p style="font-size:0.78rem;color:var(--sub);margin-top:4px;">📞 0348-3942961</p>
+      </div>
     </div>
   </div>
 
@@ -754,17 +708,17 @@
     </div>
   </section>
 
-  <!-- ── STATS ── -->
+  <!-- FIX 3: Stats — honest numbers, replaced "Happy Clients" with real proof -->
   <section id="stats">
     <div class="container">
       <div class="stats-container">
         <div class="stat-item" data-aos="fade-up">
-          <div class="stat-number" id="projectCount">5+</div>
-          <div class="stat-label">Projects Completed</div>
+          <div class="stat-number" id="projectCount">10+</div>
+          <div class="stat-label">Projects Built</div>
         </div>
         <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
-          <div class="stat-number" id="clientCount">5+</div>
-          <div class="stat-label">Happy Clients</div>
+          <div class="stat-number">🏆</div>
+          <div class="stat-label">Best Intern Award</div>
         </div>
         <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
           <div class="stat-number" id="experienceCount">2+</div>
@@ -793,13 +747,13 @@
         <div class="about-content" data-aos="fade-left">
           <h3>Creating Digital Experiences<br><span class="grad-text">That Matter</span></h3>
           <p class="about-text">
-            I'm a passionate web developer and computer science student with a focus on frontend technologies like HTML,
-            CSS, JavaScript, and Tailwind CSS. I enjoy building clean, user-friendly interfaces and experimenting with
-            Python projects. Currently, I'm learning WordPress and aiming to grow as a full-stack developer.
+            I'm a passionate web developer and computer science student at Sindh Agriculture University, with hands-on
+            experience in HTML, CSS, JavaScript, Tailwind CSS, Laravel, and PHP. I build clean, user-friendly
+            interfaces — from e-commerce platforms to AI-powered tools.
           </p>
           <p class="about-text">
             My journey in technology started with a curiosity about how digital systems work, and it has evolved into a
-            passion for creating solutions that make a difference. I believe in continuous learning and pushing the
+            passion for creating solutions that make a real difference. I believe in continuous learning and pushing the
             boundaries of what's possible with code.
           </p>
           <div class="skills-progress">
@@ -819,7 +773,7 @@
             </div>
             <div class="skill-item">
               <div class="skill-header">
-                <span class="skill-name">Python</span>
+                <span class="skill-name">Laravel / PHP</span>
                 <span class="skill-percentage">75%</span>
               </div>
               <div class="progress-bar"><div class="progress p3" data-width="75"></div></div>
@@ -879,9 +833,9 @@
         </div>
 
         <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="project-img pi-4"><i class="fas fa-briefcase" style="color:var(--purple);"></i></div>
+          <div class="project-img pi-4"><i class="fas fa-briefcase" style="color:#bc8cff;"></i></div>
           <div class="project-content">
-            <h3 class="project-title">Portfolio</h3>
+            <h3 class="project-title">Dr. Sultan Shaikh Portfolio</h3>
             <p class="project-description">A professional portfolio website built for Dr. Sultan Shaikh, CEO of Tekgen Technical Institute in Hyderabad.</p>
             <div class="project-metrics">
               <div class="metric"><div class="metric-value">HTML/CSS/JS</div><div class="metric-label">Technology</div></div>
@@ -891,10 +845,10 @@
         </div>
 
         <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="project-img pi-5"><i class="fas fa-briefcase" style="color:var(--g3);"></i></div>
+          <div class="project-img pi-5"><i class="fas fa-file-alt" style="color:var(--g3);"></i></div>
           <div class="project-content">
-            <h3 class="project-title">Dr. Sultan Shaikh Proposal Website</h3>
-            <p class="project-description">A responsive and elegant proposal website designed for Dr. Sultan Shaikh, CEO of Tekgen Technical Institute, showcasing sustainable aquaculture research and digital project presentations.</p>
+            <h3 class="project-title">Dr. Sultan Shaikh Proposal Site</h3>
+            <p class="project-description">A responsive and elegant proposal website designed for Dr. Sultan Shaikh, showcasing sustainable aquaculture research and digital project presentations.</p>
             <div class="project-metrics">
               <div class="metric"><div class="metric-value">HTML/CSS/JS</div><div class="metric-label">Technology</div></div>
             </div>
@@ -1006,7 +960,6 @@
               <li>Comprehensive player performance analytics and statistics</li>
               <li>Interactive player galleries with detailed profiles</li>
               <li>Team and league statistics with visual charts</li>
-              <li>User authentication and personalized dashboards</li>
               <li>Responsive design for mobile and desktop devices</li>
             </ul>
           </div>
@@ -1043,35 +996,29 @@
               <li>Dark/Light theme support with automatic switching</li>
               <li>Responsive touch interface with haptic feedback</li>
               <li>Advanced mathematical functions (trigonometry, logarithms, etc.)</li>
-              <li>Currency and unit conversion capabilities</li>
             </ul>
           </div>
+          <!-- FIX 5: Removed dead "Play Store #" link -->
           <div class="project-links">
             <a href="https://github.com/hingorjo/3rd-year--2nd-semester-project" class="project-link-btn solid"><i class="fab fa-github"></i> View Source Code</a>
-            <a href="#" class="project-link-btn outline"><i class="fab fa-google-play"></i> Play Store</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── TESTIMONIALS ── -->
+  <!-- FIX 2: Testimonials — removed fake John Doe, kept only real one -->
   <section id="testimonials">
     <div class="container">
       <div class="sec-head" data-aos="fade-up">
         <span class="sec-eyebrow">Kind Words</span>
         <h2 class="sec-title">Testimonials</h2>
       </div>
-      <div class="testimonials-container">
+      <div class="testimonials-container" style="max-width:560px;margin:0 auto;">
         <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
           <p class="testimonial-text">Iqbal demonstrated exceptional skills during his internship at Tekgen. His attention to detail and problem-solving abilities were impressive.</p>
           <div class="testimonial-author grad-text">Dr. Sultan Shaikh</div>
           <div class="testimonial-role">CEO, Tekgen Technical Institute</div>
-        </div>
-        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
-          <p class="testimonial-text">Working with Iqbal was a great experience. He delivered high-quality code and was always willing to go the extra mile.</p>
-          <div class="testimonial-author grad-text2">John Doe</div>
-          <div class="testimonial-role">Project Manager, Tech Solutions</div>
         </div>
       </div>
     </div>
@@ -1118,32 +1065,18 @@
           <div class="learning-name">Node.js</div>
         </div>
         <div class="learning-item li-3" data-aos="fade-up" data-aos-delay="300">
-          <div class="learning-icon"><i class="fab fa-wordpress"></i></div>
-          <div class="learning-name">WordPress</div>
+          <div class="learning-icon"><i class="fab fa-laravel"></i></div>
+          <div class="learning-name">Laravel</div>
         </div>
         <div class="learning-item li-4" data-aos="fade-up" data-aos-delay="400">
-          <div class="learning-icon"><i class="fas fa-database"></i></div>
-          <div class="learning-name">MongoDB</div>
+          <div class="learning-icon"><i class="fas fa-robot"></i></div>
+          <div class="learning-name">AI APIs</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── BLOG ── -->
-  <section id="blog">
-    <div class="container">
-      <div class="sec-head" data-aos="fade-up">
-        <span class="sec-eyebrow">Articles</span>
-        <h2 class="sec-title">Latest Articles</h2>
-      </div>
-      <div class="coming-soon-container" data-aos="fade-up">
-        <div class="coming-soon-icon"><i class="fas fa-pencil-alt"></i></div>
-        <h3>Blog Coming Soon</h3>
-        <p>I'm currently working on some exciting articles about web development, AI, and technology.</p>
-        <p>Check back later for insightful content!</p>
-      </div>
-    </div>
-  </section>
+  <!-- FIX 4: Blog section REMOVED entirely — clean, no empty placeholder -->
 
   <!-- ── QUALIFICATIONS ── -->
   <section id="qualifications">
@@ -1155,11 +1088,11 @@
       <div class="qualifications-container">
         <div class="qualification-item" data-aos="fade-up">
           <div class="qualification-title">BS Computer Science (Ongoing)</div>
-          <div class="qualification-details">Sindh Agriculture University, Tandojam</div>
+          <div class="qualification-details">Sindh Agriculture University, Tandojam · Expected Dec 2026</div>
         </div>
         <div class="qualification-item" data-aos="fade-up" data-aos-delay="100">
-          <div class="qualification-title">Diploma in Information System Management</div>
-          <div class="qualification-details">Aptech Hyderabad, Defence Branch</div>
+          <div class="qualification-title">Diploma in Information System Management — Distinction</div>
+          <div class="qualification-details">Aptech Hyderabad, Defence Branch · 2023</div>
         </div>
         <div class="qualification-item" data-aos="fade-up" data-aos-delay="200">
           <div class="qualification-title">Intermediate (Pre-Engineering)</div>
@@ -1209,6 +1142,7 @@
             <span class="skill-tag">HTML</span>
             <span class="skill-tag">CSS</span>
             <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">React</span>
             <span class="skill-tag">Tailwind CSS</span>
             <span class="skill-tag">Responsive Design</span>
           </div>
@@ -1216,19 +1150,21 @@
         <div class="skill-category sc2" data-aos="fade-up" data-aos-delay="200">
           <div class="skill-title">Backend</div>
           <div class="skill-tags">
+            <span class="skill-tag">Laravel</span>
+            <span class="skill-tag">PHP</span>
             <span class="skill-tag">Python</span>
-            <span class="skill-tag">OpenCV</span>
-            <span class="skill-tag">Tkinter</span>
-            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Firebase</span>
           </div>
         </div>
         <div class="skill-category sc3" data-aos="fade-up" data-aos-delay="300">
           <div class="skill-title">Tools</div>
           <div class="skill-tags">
             <span class="skill-tag">Git & GitHub</span>
-            <span class="skill-tag">WordPress</span>
             <span class="skill-tag">VS Code</span>
             <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Vercel</span>
+            <span class="skill-tag">Android Studio</span>
           </div>
         </div>
       </div>
@@ -1257,7 +1193,7 @@
       <div class="contact-links" data-aos="fade-up" data-aos-delay="100">
         <a href="https://github.com/hingorjo" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
         <a href="https://www.linkedin.com/in/iqbal-hingorjo-aab10536a" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="mailto:hingorjoiqbal123@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
   </section>
@@ -1276,7 +1212,7 @@
 
     /* Typed.js */
     new Typed('#typed-output', {
-      strings: ['Frontend Developer', 'AI Enthusiast', 'Tech Explorer'],
+      strings: ['Frontend Developer', 'Full-Stack Developer', 'AI Enthusiast', 'Laravel Developer'],
       typeSpeed: 50, backSpeed: 30, backDelay: 2000, loop: true
     });
 
@@ -1317,12 +1253,6 @@
     document.getElementById('closeModal').addEventListener('click', () => contactModal.style.display = 'none');
     document.querySelector('.modal-overlay').addEventListener('click', () => contactModal.style.display = 'none');
     document.addEventListener('keydown', e => { if (e.key === 'Escape') contactModal.style.display = 'none'; });
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      if (this.action.includes('YOUR_FORM_ID')) {
-        e.preventDefault();
-        alert('Please configure the contact form with your Formspree ID in index.html');
-      }
-    });
 
     /* Smooth scroll */
     document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -1353,6 +1283,7 @@
           else if (repo.language === 'HTML') iconClass = 'fab fa-html5';
           else if (repo.language === 'CSS') iconClass = 'fab fa-css3-alt';
           else if (repo.language === 'Java') iconClass = 'fab fa-java';
+          else if (repo.language === 'PHP') iconClass = 'fab fa-php';
           const ci = i % 5;
           const card = document.createElement('div');
           card.className = 'project-card';
@@ -1387,14 +1318,14 @@
 
     /* Stats counter */
     function countUp(id, end, dur) {
-      const el = document.getElementById(id); let t = null;
+      const el = document.getElementById(id); if (!el) return; let t = null;
       function step(ts) { if (!t) t = ts; const p = Math.min((ts-t)/dur,1); el.textContent = Math.floor(p*end)+'+'; if (p<1) requestAnimationFrame(step); }
       requestAnimationFrame(step);
     }
     const statsEl = document.getElementById('stats');
     let ran = false;
     window.addEventListener('scroll', () => {
-      if (inVp(statsEl) && !ran) { ran = true; countUp('projectCount',5,1800); countUp('clientCount',5,1800); countUp('experienceCount',2,1800); countUp('certificateCount',5,1800); }
+      if (inVp(statsEl) && !ran) { ran = true; countUp('projectCount',10,1800); countUp('experienceCount',2,1800); countUp('certificateCount',5,1800); }
     });
 
     /* Back to top */

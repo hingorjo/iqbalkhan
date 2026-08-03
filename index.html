@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,7 +38,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
@@ -46,37 +46,37 @@
   <style>
     /* ── TOKENS ── */
     :root {
-      --g1: #8B5CF6;
-      --g2: #22D3EE;
-      --g3: #F472B6;
-      --g4: #FBBF24;
-      --grad: linear-gradient(135deg, #8B5CF6 0%, #22D3EE 100%);
-      --grad2: linear-gradient(135deg, #F472B6 0%, #8B5CF6 100%);
-      --grad3: linear-gradient(135deg, #22D3EE 0%, #FBBF24 100%);
+      --g1: #2563EB;
+      --g2: #3B82F6;
+      --g3: #60A5FA;
+      --g4: #1E40AF;
+      --grad: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      --grad2: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      --grad3: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
 
       --bg:      #ffffff;
-      --bg2:     #f4f4ff;
-      --bg3:     #eeeeff;
+      --bg2:     #f8fafc;
+      --bg3:     #eef2f7;
       --card:    #ffffff;
-      --border:  #e0e0f5;
-      --text:    #1a1a2e;
-      --sub:     #555577;
-      --muted:   #9999bb;
-      --shadow:  0 8px 32px rgba(139,92,246,0.13);
-      --shadow2: 0 4px 16px rgba(139,92,246,0.10);
+      --border:  #e2e8f0;
+      --text:    #0f172a;
+      --sub:     #475569;
+      --muted:   #94a3b8;
+      --shadow:  0 8px 30px rgba(15,23,42,0.08);
+      --shadow2: 0 2px 12px rgba(15,23,42,0.05);
       --tr: all 0.3s ease;
     }
     [data-theme="dark"] {
-      --bg:    #0f0f1a;
-      --bg2:   #14142b;
-      --bg3:   #1a1a3a;
-      --card:  #16162a;
-      --border:#2a2a50;
-      --text:  #f0f0ff;
-      --sub:   #aaaacc;
-      --muted: #5555aa;
-      --shadow:  0 8px 32px rgba(139,92,246,0.25);
-      --shadow2: 0 4px 16px rgba(139,92,246,0.15);
+      --bg:    #0b1120;
+      --bg2:   #0f172a;
+      --bg3:   #1e293b;
+      --card:  #0f172a;
+      --border:#1e293b;
+      --text:  #f1f5f9;
+      --sub:   #94a3b8;
+      --muted: #64748b;
+      --shadow:  0 8px 30px rgba(0,0,0,0.35);
+      --shadow2: 0 2px 12px rgba(0,0,0,0.25);
     }
 
     /* ── RESET ── */
@@ -91,7 +91,7 @@
       transition: background 0.3s, color 0.3s;
     }
     a { color: inherit; text-decoration: none; transition: var(--tr); }
-    ::selection { background: rgba(139,92,246,0.2); }
+    ::selection { background: rgba(37,99,235,0.2); }
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg2); }
     ::-webkit-scrollbar-thumb { background: var(--g1); border-radius: 3px; }
@@ -102,41 +102,26 @@
     /* gradient text */
     .grad-text {
       background: var(--grad);
-      background-size: 200% 200%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       padding-right: 4px;
       display: inline-block;
-      animation: gradientFlow 6s ease infinite;
     }
     .grad-text2 {
       background: var(--grad2);
-      background-size: 200% 200%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: gradientFlow 6s ease infinite;
-    }
-    @keyframes gradientFlow {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
     }
 
     /* scroll progress bar */
     #scrollProgress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--grad); z-index: 1001;
-      box-shadow: 0 0 10px rgba(139,92,246,0.6);
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--g1); z-index: 1001;
     }
 
     /* ── LOADING ── */
-    .loading-spinner {
-      display: none; position: fixed; top: 50%; left: 50%;
-      transform: translate(-50%,-50%); z-index: 9000;
-      background: var(--card); padding: 28px; border-radius: 16px;
-      box-shadow: var(--shadow); text-align: center;
-    }
     .spinner {
       width: 44px; height: 44px; margin: 0 auto 12px;
       border: 4px solid var(--border); border-top-color: var(--g1);
@@ -157,8 +142,8 @@
       display: flex; align-items: center; justify-content: space-between; height: 64px;
     }
     .logo {
-      font-family: 'Caveat', cursive;
-      font-size: 2rem; font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em;
       background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .nav-links { display: flex; list-style: none; gap: 0; }
@@ -191,7 +176,7 @@
       background: var(--grad); color: white; border: none; cursor: pointer;
       font-size: 1rem; box-shadow: var(--shadow); transition: var(--tr);
     }
-    #backToTop:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(139,92,246,0.35); }
+    #backToTop:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(37,99,235,0.35); }
 
     /* ── MODAL ── */
     .modal { display: none; position: fixed; inset: 0; z-index: 2000; }
@@ -213,7 +198,7 @@
       background: var(--bg2); border: 1.5px solid var(--border); border-radius: 10px;
       color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; transition: var(--tr);
     }
-    #contactForm input:focus, #contactForm textarea:focus { outline: none; border-color: var(--g1); box-shadow: 0 0 0 3px rgba(139,92,246,0.1); }
+    #contactForm input:focus, #contactForm textarea:focus { outline: none; border-color: var(--g1); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
     #contactForm textarea { height: 110px; resize: vertical; }
     #contactForm button {
       width: 100%; padding: 13px; margin-top: 12px;
@@ -235,19 +220,6 @@
       min-height: 100vh; display: flex; align-items: center;
       padding-top: 64px; position: relative; overflow-x: hidden;
       background: var(--bg);
-    }
-    .hero-blob {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; pointer-events: none;
-      animation: float 8s ease-in-out infinite;
-    }
-    [data-theme="dark"] .hero-blob { opacity: 0.28; }
-    .blob1 { width: 520px; height: 520px; background: var(--g1); top: -100px; right: -120px; animation-delay: 0s; }
-    .blob2 { width: 380px; height: 380px; background: var(--g2); bottom: -80px; left: -80px; animation-delay: 2s; }
-    .blob3 { width: 280px; height: 280px; background: var(--g3); top: 40%; left: 35%; animation-delay: 4s; }
-    @keyframes float {
-      0%,100% { transform: translateY(0) translateX(0) scale(1); }
-      33% { transform: translateY(-28px) translateX(14px) scale(1.05); }
-      66% { transform: translateY(10px) translateX(-12px) scale(0.97); }
     }
     .hero-content { position: relative; z-index: 1; text-align: center; width: 100%; padding: 0 20px; }
     .hero-badge {
@@ -275,18 +247,10 @@
       cursor: pointer; transition: var(--tr); border: none;
     }
     .btn-solid {
-      background: var(--grad); color: white;
-      box-shadow: 0 6px 20px rgba(139,92,246,0.35);
-      position: relative; overflow: hidden;
+      background: var(--g1); color: white;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.25);
     }
-    .btn-solid::after {
-      content: ''; position: absolute; top: 0; left: -80%;
-      width: 50%; height: 100%;
-      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
-      transform: skewX(-20deg); transition: left 0.55s ease;
-    }
-    .btn-solid:hover::after { left: 130%; }
-    .btn-solid:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(139,92,246,0.45); }
+    .btn-solid:hover { transform: translateY(-2px); background: var(--g4); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
     .btn-outline {
       background: var(--card); color: var(--g1);
       border: 2px solid var(--g1);
@@ -297,8 +261,8 @@
     .sec-eyebrow {
       display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--g1); margin-bottom: 12px;
-      background: linear-gradient(135deg,rgba(139,92,246,0.12),rgba(34,211,238,0.12));
-      padding: 5px 14px; border-radius: 50px; border: 1px solid rgba(139,92,246,0.2);
+      background: linear-gradient(135deg,rgba(37,99,235,0.12),rgba(59,130,246,0.12));
+      padding: 5px 14px; border-radius: 50px; border: 1px solid rgba(37,99,235,0.2);
     }
     h2.sec-title {
       font-family: 'Space Grotesk', sans-serif;
@@ -328,13 +292,13 @@
     }
     .stat-item:nth-child(2)::before { background: var(--grad2); }
     .stat-item:nth-child(3)::before { background: var(--grad3); }
-    .stat-item:nth-child(4)::before { background: linear-gradient(135deg,#A78BFA,#8B5CF6); }
+    .stat-item:nth-child(4)::before { background: linear-gradient(135deg,#60A5FA,#2563EB); }
     .stat-item:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
     .stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; font-weight: 700; margin-bottom: 6px; }
     .stat-item:nth-child(1) .stat-number { background: var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .stat-item:nth-child(2) .stat-number { background: var(--grad2); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .stat-item:nth-child(3) .stat-number { background: var(--grad3); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .stat-item:nth-child(4) .stat-number { background: linear-gradient(135deg,#A78BFA,#8B5CF6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .stat-item:nth-child(4) .stat-number { background: linear-gradient(135deg,#60A5FA,#2563EB); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .stat-label { font-size: 0.8rem; color: var(--sub); font-weight: 500; }
 
     /* ── ABOUT ── */
@@ -367,7 +331,7 @@
     .p1 { background: var(--grad); }
     .p2 { background: var(--grad2); }
     .p3 { background: var(--grad3); }
-    .p4 { background: linear-gradient(135deg,#A78BFA,#22D3EE); }
+    .p4 { background: linear-gradient(135deg,#60A5FA,#3B82F6); }
 
     /* ── PROJECT CARDS ── */
     #projects { background: var(--bg2); }
@@ -377,17 +341,17 @@
       border: 1.5px solid var(--border); box-shadow: var(--shadow2);
       transition: var(--tr); display: flex; flex-direction: column;
     }
-    .project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: rgba(139,92,246,0.3); }
+    .project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: rgba(37,99,235,0.3); }
     .project-img {
       height: 150px; display: flex; align-items: center; justify-content: center;
       font-size: 2.8rem; position: relative;
     }
-    .pi-1 { background: linear-gradient(135deg,#8B5CF622,#22D3EE22); }
-    .pi-2 { background: linear-gradient(135deg,#F472B622,#8B5CF622); }
-    .pi-3 { background: linear-gradient(135deg,#22D3EE22,#FBBF2422); }
-    .pi-4 { background: linear-gradient(135deg,#A78BFA22,#8B5CF622); }
-    .pi-5 { background: linear-gradient(135deg,#F472B622,#22D3EE22); }
-    .pi-6 { background: linear-gradient(135deg,#FBBF2422,#22D3EE22); }
+    .pi-1 { background: linear-gradient(135deg,#2563EB22,#3B82F622); }
+    .pi-2 { background: linear-gradient(135deg,#60A5FA22,#2563EB22); }
+    .pi-3 { background: linear-gradient(135deg,#3B82F622,#2563EB22); }
+    .pi-4 { background: linear-gradient(135deg,#60A5FA22,#2563EB22); }
+    .pi-5 { background: linear-gradient(135deg,#60A5FA22,#3B82F622); }
+    .pi-6 { background: linear-gradient(135deg,#2563EB22,#3B82F622); }
     .real-badge {
       position: absolute; top: 12px; right: 12px;
       background: var(--grad3); color: white; border-radius: 50px;
@@ -422,14 +386,14 @@
     .uni-semester:hover { box-shadow: var(--shadow); }
     .semester-header {
       display: flex; align-items: center; gap: 18px; padding: 22px 28px;
-      background: linear-gradient(135deg, rgba(139,92,246,0.07), rgba(34,211,238,0.07));
+      background: linear-gradient(135deg, rgba(37,99,235,0.07), rgba(59,130,246,0.07));
       border-bottom: 1.5px solid var(--border);
     }
     .semester-icon {
       width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0;
       background: var(--grad); display: flex; align-items: center;
       justify-content: center; font-size: 1.2rem; color: white;
-      box-shadow: 0 4px 14px rgba(139,92,246,0.3);
+      box-shadow: 0 4px 14px rgba(37,99,235,0.3);
     }
     .semester-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); }
     .semester-subtitle { font-size: 0.78rem; color: var(--sub); margin-top: 3px; }
@@ -440,8 +404,8 @@
     .tech-tag {
       display: flex; align-items: center; gap: 6px;
       padding: 5px 12px; border-radius: 50px; font-size: 0.74rem; font-weight: 600;
-      background: linear-gradient(135deg,rgba(139,92,246,0.1),rgba(34,211,238,0.1));
-      color: var(--g1); border: 1px solid rgba(139,92,246,0.2); transition: var(--tr);
+      background: linear-gradient(135deg,rgba(37,99,235,0.1),rgba(59,130,246,0.1));
+      color: var(--g1); border: 1px solid rgba(37,99,235,0.2); transition: var(--tr);
     }
     .tech-tag:hover { background: var(--grad); color: white; border-color: transparent; }
     .project-features { margin-bottom: 18px; }
@@ -454,8 +418,8 @@
       display: inline-flex; align-items: center; gap: 8px;
       padding: 10px 20px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; transition: var(--tr);
     }
-    .project-link-btn.solid { background: var(--grad); color: white; box-shadow: 0 4px 14px rgba(139,92,246,0.3); }
-    .project-link-btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(139,92,246,0.4); }
+    .project-link-btn.solid { background: var(--grad); color: white; box-shadow: 0 4px 14px rgba(37,99,235,0.3); }
+    .project-link-btn.solid:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.4); }
     .project-link-btn.outline { background: transparent; color: var(--g1); border: 2px solid var(--g1); }
     .project-link-btn.outline:hover { background: var(--g1); color: white; }
 
@@ -482,23 +446,8 @@
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
       border: 1.5px solid var(--border); box-shadow: var(--shadow2); transition: var(--tr);
     }
-    .course-item:hover { transform: translateX(6px); border-color: rgba(139,92,246,0.3); box-shadow: var(--shadow); }
+    .course-item:hover { transform: translateX(6px); border-color: rgba(37,99,235,0.3); box-shadow: var(--shadow); }
     .course-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
-
-    /* ── LEARNING ── */
-    #learning { background: var(--bg); }
-    .learning-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-    .learning-item {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
-      padding: 28px 22px; text-align: center; width: 140px; transition: var(--tr); box-shadow: var(--shadow2);
-    }
-    .learning-item:hover { transform: translateY(-6px); border-color: var(--g1); box-shadow: var(--shadow); }
-    .learning-icon { font-size: 2.2rem; margin-bottom: 12px; }
-    .li-1 .learning-icon { background:var(--grad2); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .li-2 .learning-icon { background:var(--grad3); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .li-3 .learning-icon { background:linear-gradient(135deg,#A78BFA,#8B5CF6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .li-4 .learning-icon { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .learning-name { font-size: 0.82rem; font-weight: 700; color: var(--text); }
 
     /* ── QUALIFICATIONS ── */
     #qualifications { background: var(--bg); }
@@ -546,7 +495,7 @@
     .sc1 .skill-title { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .sc2 .skill-title { background:var(--grad2); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .sc3 .skill-title { background:var(--grad3); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .sc4 .skill-title { background:linear-gradient(135deg,#A78BFA,#22D3EE); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .sc4 .skill-title { background:linear-gradient(135deg,#60A5FA,#3B82F6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .skill-tag {
       padding: 6px 14px; border-radius: 50px; font-size: 0.78rem; font-weight: 600;
@@ -555,7 +504,7 @@
     .sc1 .skill-tag:hover { background:var(--grad); color:white; border-color:transparent; }
     .sc2 .skill-tag:hover { background:var(--grad2); color:white; border-color:transparent; }
     .sc3 .skill-tag:hover { background:var(--grad3); color:white; border-color:transparent; }
-    .sc4 .skill-tag:hover { background:linear-gradient(135deg,#A78BFA,#22D3EE); color:white; border-color:transparent; }
+    .sc4 .skill-tag:hover { background:linear-gradient(135deg,#60A5FA,#3B82F6); color:white; border-color:transparent; }
 
     /* ── CONTACT ── */
     #contact {
@@ -567,7 +516,7 @@
       background: var(--card); border-radius: 18px; padding: 28px 20px;
       border: 1.5px solid var(--border); box-shadow: var(--shadow2); transition: var(--tr);
     }
-    .contact-item:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(139,92,246,0.3); }
+    .contact-item:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(37,99,235,0.3); }
     .contact-icon { font-size: 1.6rem; margin-bottom: 12px; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .contact-item h3 { font-family:'Space Grotesk', sans-serif; font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:4px; }
     .contact-item p { font-size:0.78rem; color:var(--sub); }
@@ -636,7 +585,7 @@
       .contact-alt-links { flex-direction: column; }
     }
     @media (max-width: 576px) {
-      .logo { font-size: 1.7rem; }
+      .logo { font-size: 1.2rem; }
       .nav-container { padding: 0 16px; }
       .hero-title { font-size: clamp(1.6rem, 6vw, 2.4rem); }
       .hero-subtitle { font-size: 1rem; }
@@ -656,8 +605,6 @@
       .qualification-item { padding-left: 36px; }
       .qualification-item::before { left: 0px; width: 18px; height: 18px; }
       .skill-category { padding: 20px 16px; }
-      .learning-item { width: 110px; padding: 20px 14px; }
-      .learning-icon { font-size: 1.8rem; }
       .contact-item { padding: 20px 16px; }
       .social-link { width: 42px; height: 42px; }
     }
@@ -669,10 +616,6 @@
       .stat-number { font-size: 1.9rem; }
       .stat-label { font-size: 0.72rem; }
       .btn { padding: 11px 20px; font-size: 0.82rem; }
-      .learning-container { gap: 10px; }
-      .learning-item { width: 95px; padding: 16px 10px; }
-      .learning-icon { font-size: 1.6rem; }
-      .learning-name { font-size: 0.74rem; }
       .contact-links { gap: 8px; }
       .project-metrics { flex-direction: column; gap: 8px; align-items: center; }
       .tech-tag { font-size: 0.66rem; padding: 3px 8px; }
@@ -685,12 +628,6 @@
 
   <!-- Scroll Progress -->
   <div id="scrollProgress"></div>
-
-  <!-- Loading Spinner -->
-  <div class="loading-spinner" id="loadingSpinner">
-    <div class="spinner"></div>
-    <p style="font-size:0.8rem;color:var(--sub);">Loading...</p>
-  </div>
 
   <!-- Navbar -->
   <nav id="navbar">
@@ -744,9 +681,6 @@
 
   <!-- ── HERO ── -->
   <section id="hero">
-    <div class="hero-blob blob1"></div>
-    <div class="hero-blob blob2"></div>
-    <div class="hero-blob blob3"></div>
     <div class="container hero-content">
       <div class="hero-badge" data-aos="fade-down">
         <span class="badge-dot"></span> Web Developer · WordPress · SEO
@@ -773,7 +707,7 @@
           <div class="stat-label">Projects Built</div>
         </div>
         <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
-          <div class="stat-number">🏆</div>
+          <div class="stat-number">1</div>
           <div class="stat-label">Best Intern Award</div>
         </div>
         <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
@@ -798,7 +732,7 @@
       <div class="about-container">
         <div class="about-img-wrap" data-aos="fade-right">
           <img src="me.png" alt="Iqbal Hingorjo - Web Developer" loading="lazy">
-          <div class="about-img-float">🏆 Best Intern<br>Award Winner</div>
+          <div class="about-img-float">Best Intern<br>Award Winner</div>
         </div>
         <div class="about-content" data-aos="fade-left">
           <h3>Creating Digital Experiences<br><span class="grad-text">That Matter</span></h3>
@@ -896,7 +830,7 @@
         </div>
 
         <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="project-img pi-4"><i class="fas fa-briefcase" style="color:#A78BFA;"></i></div>
+          <div class="project-img pi-4"><i class="fas fa-briefcase" style="color:#60A5FA;"></i></div>
           <div class="project-content">
             <h3 class="project-title">Dr. Sultan Shaikh Portfolio</h3>
             <p class="project-description">A professional portfolio website built for Dr. Sultan Shaikh, CEO of Tekgen Technical Institute in Hyderabad.</p>
@@ -1111,35 +1045,6 @@
     </div>
   </section>
 
-  <!-- ── LEARNING ── -->
-  <section id="learning">
-    <div class="container">
-      <div class="sec-head" data-aos="fade-up">
-        <span class="sec-eyebrow">Growing Every Day</span>
-        <h2 class="sec-title">Currently Learning</h2>
-      </div>
-      <div class="learning-container">
-        <div class="learning-item li-1" data-aos="fade-up" data-aos-delay="100">
-          <div class="learning-icon"><i class="fab fa-react"></i></div>
-          <div class="learning-name">React</div>
-        </div>
-        <div class="learning-item li-2" data-aos="fade-up" data-aos-delay="200">
-          <div class="learning-icon"><i class="fab fa-node-js"></i></div>
-          <div class="learning-name">Node.js</div>
-        </div>
-        <div class="learning-item li-3" data-aos="fade-up" data-aos-delay="300">
-          <div class="learning-icon"><i class="fab fa-laravel"></i></div>
-          <div class="learning-name">Laravel</div>
-        </div>
-        <div class="learning-item li-4" data-aos="fade-up" data-aos-delay="400">
-          <div class="learning-icon"><i class="fas fa-robot"></i></div>
-          <div class="learning-name">AI APIs</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FIX 4: Blog section REMOVED entirely — clean, no empty placeholder -->
 
   <!-- ── QUALIFICATIONS ── -->
   <section id="qualifications">
@@ -1284,7 +1189,6 @@
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
     AOS.init({ duration: 700, once: true });
-    window.addEventListener('load', () => { document.getElementById('loadingSpinner').style.display = 'none'; });
 
     /* Typed.js */
     new Typed('#typed-output', {
@@ -1303,7 +1207,7 @@
     /* Theme toggle */
     const themeToggle = document.getElementById('themeToggle');
     const html = document.documentElement;
-    const saved = localStorage.getItem('theme') || 'dark';
+    const saved = localStorage.getItem('theme') || 'light';
     html.setAttribute('data-theme', saved);
     themeToggle.innerHTML = saved === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
 
@@ -1345,8 +1249,8 @@
     /* GitHub Projects */
     async function fetchGitHubProjects() {
       const container = document.getElementById('github-projects-grid');
-      const grads = ['linear-gradient(135deg,#8B5CF622,#22D3EE22)','linear-gradient(135deg,#F472B622,#8B5CF622)','linear-gradient(135deg,#22D3EE22,#FBBF2422)','linear-gradient(135deg,#A78BFA22,#8B5CF622)','linear-gradient(135deg,#F472B622,#22D3EE22)'];
-      const colors = ['var(--g1)','var(--g3)','var(--g2)','#A78BFA','var(--g4)'];
+      const grads = ['linear-gradient(135deg,#2563EB22,#3B82F622)','linear-gradient(135deg,#60A5FA22,#2563EB22)','linear-gradient(135deg,#3B82F622,#2563EB22)','linear-gradient(135deg,#60A5FA22,#2563EB22)','linear-gradient(135deg,#60A5FA22,#3B82F622)'];
+      const colors = ['var(--g1)','var(--g3)','var(--g2)','#60A5FA','var(--g4)'];
       try {
         const res = await fetch('https://api.github.com/users/hingorjo/repos?sort=updated&direction=desc');
         if (!res.ok) throw new Error('Failed');

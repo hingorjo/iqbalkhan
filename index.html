@@ -8,6 +8,9 @@
   <meta name="keywords" content="Iqbal Hingorjo, web developer, wordpress developer, seo optimizer, seo expert, frontend developer, laravel developer, AI enthusiast, portfolio, Pakistan">
   <meta name="author" content="Iqbal Hingorjo">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#7C3AED">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="canonical" href="https://hingorjo.github.io/iqbalkhan/">
   <meta property="og:title" content="Iqbal Hingorjo — Web Developer, WordPress Developer & SEO Optimizer">
   <meta property="og:description" content="Portfolio of Iqbal Hingorjo — Full-Stack Web Developer, WordPress Developer & SEO Optimizer.">
@@ -250,7 +253,11 @@
       word-break: break-word; overflow-wrap: break-word;
       margin-bottom: 20px; color: var(--text);
     }
-    .hero-subtitle { font-size: 1.15rem; color: var(--sub); margin-bottom: 40px; font-weight: 500; }
+    .hero-subtitle { font-size: 1.15rem; color: var(--sub); margin-bottom: 16px; font-weight: 500; }
+    .hero-intro {
+      max-width: 580px; margin: 0 auto 40px;
+      font-size: 0.92rem; color: var(--sub); line-height: 1.9;
+    }
     .typed-cursor { color: var(--g1); }
     .hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
@@ -562,6 +569,16 @@
     .typed-cursor { color: var(--g1); }
     @keyframes blink { 50% { opacity: 0; } }
 
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
       .skills-container { max-width: 100%; }
@@ -694,10 +711,10 @@
         <a href="mailto:hingorjoiqbal123@gmail.com?subject=Hello%20Iqbal&body=Hi%20Iqbal%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20wanted%20to%20get%20in%20touch.%0A%0A" class="contact-alt-link">
           <i class="fas fa-envelope"></i> Email Me
         </a>
-        <a href="https://www.linkedin.com/in/iqbal-hingorjo-aab10536a" target="_blank" class="contact-alt-link">
+        <a href="https://www.linkedin.com/in/iqbal-hingorjo-aab10536a" target="_blank" rel="noopener" class="contact-alt-link">
           <i class="fab fa-linkedin-in"></i> LinkedIn
         </a>
-        <a href="https://github.com/hingorjo" target="_blank" class="contact-alt-link">
+        <a href="https://github.com/hingorjo" target="_blank" rel="noopener" class="contact-alt-link">
           <i class="fab fa-github"></i> GitHub
         </a>
       </div>
@@ -726,6 +743,10 @@
       </h1>
       <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="100">
         <span id="typed-output"></span>
+      </p>
+      <p class="hero-intro" data-aos="fade-up" data-aos-delay="150">
+        I build fast, clean, SEO-friendly websites — from custom Laravel web applications
+        to WordPress sites that rank on Google. Based in Hyderabad, Pakistan.
       </p>
       <div class="hero-buttons" data-aos="fade-up" data-aos-delay="200">
         <a href="#projects" class="btn btn-solid"><i class="fas fa-folder-open"></i> View My Work</a>
@@ -813,7 +834,7 @@
             </div>
           </div>
           <div style="margin-top:28px;">
-            <a href="iqbal khan.pdf" download class="btn btn-solid"><i class="fas fa-download"></i> Download Resume</a>
+            <a href="Iqbal-Hingorjo-Resume.pdf" download class="btn btn-solid"><i class="fas fa-download"></i> Download Resume</a>
           </div>
         </div>
       </div>
@@ -837,7 +858,7 @@
             <div class="project-metrics">
               <div class="metric"><div class="metric-value">HTML/CSS/JS</div><div class="metric-label">Technology</div></div>
             </div>
-            <a href="https://github.com/hingorjo/sultan-shaikh" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="https://github.com/hingorjo/sultan-shaikh" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
 
@@ -849,7 +870,7 @@
             <div class="project-metrics">
               <div class="metric"><div class="metric-value">HTML/CSS/JS</div><div class="metric-label">Technology</div></div>
             </div>
-            <a href="https://hingorjo.github.io/Project/" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="https://hingorjo.github.io/Project/" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
 
@@ -865,13 +886,13 @@
               <div class="metric"><div class="metric-value">Laravel</div><div class="metric-label">Framework</div></div>
               <div class="metric"><div class="metric-value">2025</div><div class="metric-label">Year</div></div>
             </div>
-            <a href="https://github.com/hingorjo/car-showroom-management" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+            <a href="https://github.com/hingorjo/car-showroom-management" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
 
       </div>
       <div style="text-align:center;margin-top:44px;" data-aos="fade-up">
-        <a href="https://github.com/hingorjo" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> View More Projects on GitHub</a>
+        <a href="https://github.com/hingorjo" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-github"></i> View More Projects on GitHub</a>
       </div>
     </div>
   </section>
@@ -1143,8 +1164,8 @@
         </div>
       </div>
       <div class="contact-links" data-aos="fade-up" data-aos-delay="100">
-        <a href="https://github.com/hingorjo" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/iqbal-hingorjo-aab10536a" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/hingorjo" target="_blank" rel="noopener" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/iqbal-hingorjo-aab10536a" target="_blank" rel="noopener" class="social-link"><i class="fab fa-linkedin-in"></i></a>
         <a href="mailto:hingorjoiqbal123@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
